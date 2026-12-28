@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HabitFlow</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f7f6;
+    color: #26352d;
+}
+
+nav {
+    background: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #15966c;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav a {
+    text-decoration: none;
+    color: #444;
+    margin-left: 20px;
+}
+
+.hero {
+    text-align: center;
+    padding: 50px 20px;
+    background: linear-gradient(120deg,#15966c,#55c99c);
+    color: white;
+}
+
+.hero h1 {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    margin-bottom: 20px;
+}
+
+.btn {
+    padding: 12px 25px;
+    border: none;
+    background: white;
+    color: #15966c;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.container {
+    max-width: 950px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+.dashboard, .habit-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 12px #00000009;
+}
+
+.progress {
+    font-size: 25px;
+    color: #15966c;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+.progress-bg {
+    background: #e5eee9;
+    height: 10px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    background: #15966c;
+    height: 100%;
+    width: 0%;
+    transition: .3s;
+}
+
+.habits {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.habit-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.habit-card p {
+    color: #888;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+input {
+    accent-color: #15966c;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.completed h3 {
+    text-decoration: line-through;
+    color: #999;
+}
+
+footer {
+    background: white;
+    text-align: center;
+    padding: 22px;
+    color: #888;
+}
+
+@media(max-width:600px) {
+    .habits {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">🌱 HabitFlow</div>
+    <div>
+        <a href="#">Home</a>
+        <a href="#habits">Habits</a>
+        <a href="#progress">Progress</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <h1>Build Better Habits Every Day!</h1>
+    <p>Small steps today, big achievements tomorrow.</p>
+    <a href="#habits">
+        <button class="btn">Start Tracking</button>
+    </a>
+</section>
+
+<div class="container">
+
+    <section class="dashboard" id="progress">
+        <h2>Today's Progress</h2>
+        <div class="progress" id="progressText">0 / 4 Completed</div>
+        <div class="progress-bg">
+            <div class="progress-fill" id="progressBar"></div>
+        </div>
+    </section>
+
+    <h2 id="habits">My Daily Habits</h2>
+
+    <div class="habits">
+
+        <div class="habit-card">
+            <div>
+                <h3>💧 Drink Water</h3>
+                <p>Drink 8 glasses daily</p>
+            </div>
+            <input type="checkbox" class="check">
+        </div>
+
+        <div class="habit-card">
+            <div>
+                <h3>📚 Read Books</h3>
+                <p>Read for 20 minutes</p>
+            </div>
+            <input type="checkbox" class="check">
+        </div>
+
+        <div class="habit-card">
+            <div>
+                <h3>🏃 Exercise</h3>
+                <p>Workout for 30 minutes</p>
+            </div>
+            <input type="checkbox" class="check">
+        </div>
+
+        <div class="habit-card">
+            <div>
+                <h3>🧘 Meditation</h3>
+                <p>Meditate for 10 minutes</p>
+            </div>
+            <input type="checkbox" class="check">
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    © 2026 HabitFlow | Make Every Day Count 🌱
+</footer>
+
+<script>
+const checks = document.querySelectorAll(".check");
+const progress = document.getElementById("progressText");
+const bar = document.getElementById("progressBar");
+
+function updateProgress() {
+    let completed = 0;
+
+    checks.forEach(check => {
+        if(check.checked) completed++;
+
+        check.closest(".habit-card")
+            .classList.toggle("completed",check.checked);
+    });
+
+    let percent = completed / checks.length * 100;
+
+    progress.textContent =
+        completed + " / " + checks.length + " Completed";
+
+    bar.style.width = percent + "%";
+}
+
+checks.forEach(check => {
+    check.addEventListener("change",updateProgress);
+});
+</script>
+
+</body>
+</html>
